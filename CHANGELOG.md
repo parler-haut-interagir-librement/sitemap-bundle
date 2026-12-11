@@ -1,8 +1,30 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/sitemap-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.2-alpha - 2026-12-11
+
+### Added
+
+- The page of a record the person it is about keeps out of search engines stays out of the sitemap: `SitemapRecords::add()`
+  for a provider and `PopulateSitemap::addRecord()` for a listener add the page of a record unless it implements
+  `HasIndexingConsent` of phil/indexing-consent, now suggested, and is `not_indexed` or `unlisted`. See
+  [Records kept out of search engines](doc/pages.md#records-kept-out-of-search-engines).
+- The option `precompress`, `false` by default: `phil:sitemap:dump` also writes the Brotli, Zstandard or gzip copies of
+  each XML file through the `CompressorInterface` of symfony/asset-mapper, now suggested, for a web server that serves
+  precompressed files. `DumpSitemapsCommand` takes the compressor as its last argument. See
+  [Precompressed](doc/serving-and-dumping.md#precompressed).
+
+### Changed
+
+- The dump also removes the `.br`, `.zst` and `.gz` copies of an earlier dump's files, the index's included, that the
+  new dump does not write.
+- A test of a directory that cannot be written is skipped when the tests run as a user who writes there anyway, such as
+  root in a container.
 
 ## 0.1.1-alpha - 2026-11-11
 
