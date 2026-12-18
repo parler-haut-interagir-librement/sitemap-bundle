@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=200552df0c5db14400be08e9d9a88c41603f13132751c1bbd3dd122ff1230b62 -->
+<!-- phil-dev source-sha256=2c9538dfb04948ced777f77db1a7d67b45fece7494aa65be90d776d5f1ee3ff4 -->
 # phil/sitemap-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/sitemap-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/sitemap-bundle)
 
 **`/sitemap.xml` pour un site Symfony, à partir d'options de route, de fournisseurs d'URL et d'un événement.**
 
@@ -30,6 +32,11 @@ vérifie et les écrit.
 | `/sitemap.xml` et `/sitemap.{name}.xml` | Implémenté et testé |
 | `phil:sitemap:dump`, avec `--gzip` et `--base-url` | Implémenté et testé |
 | Copies précompressées des fichiers écrits, par AssetMapper | Implémenté et testé |
+| Fichiers coupés à 50 000 pages ou à 50 Mo, au premier atteint, l'écriture disant lequel | Implémenté et testé |
+| Images d'un dossier privé retirées, par `ImageVisibility` | Implémenté et testé |
+| Page publiée retirée du plan de site, par `ExcludableFromSitemap` | Implémenté et testé |
+| `lastmod: now` stable entre deux déploiements | Implémenté et testé |
+| `/robots.txt`, avec ses groupes et la ligne `Sitemap` de chaque hôte | Implémenté et testé |
 
 ## Documentation
 
@@ -62,7 +69,7 @@ bin/console phil:sitemap:dump --gzip
 
 ## Prérequis
 
-PHP 8.5 ou plus récent avec zlib, Symfony 8.2 ou plus récent, et `phil/sitemap`.
+PHP 8.5 ou plus récent avec zlib, Symfony 8.2.2 ou plus récent, et `phil/sitemap`.
 
 ## Contribuer
 

@@ -1,5 +1,7 @@
 # phil/sitemap-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/sitemap-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/sitemap-bundle)
+
 **`/sitemap.xml` for a Symfony site, from route options, URL providers and an event.**
 
 phil/sitemap-bundle brings phil/sitemap into a Symfony application. Three sources make the pages: the routes that
@@ -27,6 +29,11 @@ class that implements `UrlProvider` is enough. The bundle gathers the pages, and
 | `/sitemap.xml` and `/sitemap.{name}.xml` | Implemented and tested |
 | `phil:sitemap:dump`, with `--gzip` and `--base-url` | Implemented and tested |
 | Precompressed copies of the dumped files, through AssetMapper | Implemented and tested |
+| Files cut at 50,000 pages or 50 MB, whichever comes first, the dump saying which | Implemented and tested |
+| Images of a private folder left out, through `ImageVisibility` | Implemented and tested |
+| A published page left out of the sitemap, through `ExcludableFromSitemap` | Implemented and tested |
+| `lastmod: now` stable between deployments | Implemented and tested |
+| `/robots.txt`, with its groups and the `Sitemap` line of each host | Implemented and tested |
 
 ## Documentation
 
@@ -59,7 +66,7 @@ bin/console phil:sitemap:dump --gzip
 
 ## Requirements
 
-PHP 8.5 or later with zlib, Symfony 8.2 or later, and `phil/sitemap`.
+PHP 8.5 or later with zlib, Symfony 8.2.2 or later, and `phil/sitemap`.
 
 ## Contributing
 
